@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Reina Copiapó</title>
+<meta name="description" content="Catálogo de La Reina, heladería y pastelería artesanal en Copiapó. Elige tus sabores y pide por WhatsApp.">
+<meta name="theme-color" content="#DF1872">
+<meta property="og:title" content="La Reina, heladería y pastelería">
+<meta property="og:description" content="Mira los sabores y pide por WhatsApp.">
+<link rel="icon" href="logo/logo.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('cargando')</script>
+<style>
+@font-face{font-family:Lilita;src:url(fuentes/LilitaOne.ttf);font-display:swap}
+@font-face{font-family:Nunito;src:url(fuentes/Nunito.ttf);font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--m:#DF1872;--o:#8E0B46;--r:#FFC4DC;--p:#FFEAF2;--t:#43142A;--a:#FFD466}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--t);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lilita,Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+button,.btn{font:800 16px Nunito,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:23px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--m);color:#fff}
+button:hover,.btn:hover{background:var(--o)}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+header{background:var(--r);position:sticky;top:0;z-index:5}
+header .in{display:flex;align-items:center;gap:20px;height:68px}
+header img{height:50px;display:block}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{padding:11px 12px;font-weight:800;text-decoration:none;border-radius:22px;white-space:nowrap}
+nav a:hover{background:#fff}
+.hero{background:radial-gradient(circle at 78% 55%,#fff8 0 20%,#0000 45%),radial-gradient(circle at 0 100%,#df187226 0 30%,#0000 60%),var(--r);border-radius:0 0 clamp(28px,5vw,56px) clamp(28px,5vw,56px);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(28px,4vw,64px);padding-block:clamp(28px,5vw,72px) clamp(44px,6vw,88px)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--o);font-weight:800;font-size:14px;padding:6px 14px 6px 8px;border-radius:999px;box-shadow:0 2px 0 #8e0b461a}
+.chip i{width:22px;height:22px;border-radius:50%;background:var(--m);box-shadow:inset 0 0 0 6px var(--r)}
+.hero h1{font-size:clamp(42px,6.2vw,80px);color:var(--t);margin:18px 0 0;max-width:12ch;letter-spacing:-.01em}
+.hero h1 span{color:var(--m)}
+.hero .bajada{margin:18px 0 28px;max-width:44ch;font-size:clamp(17px,1.6vw,19px);font-weight:600}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.acciones .btn{min-height:54px;padding-inline:26px;font-size:17px;border-radius:27px}
+.acciones .btn{box-shadow:0 6px 18px #df187240}
+.btn.sec{background:#fff;color:var(--o);box-shadow:none}.btn.sec:hover{background:var(--p)}
+#estado{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:700;font-size:15px}
+#estado i{width:10px;height:10px;border-radius:50%;background:#9b7f8b;flex:none}
+#estado i.on{background:#1fa463;box-shadow:0 0 0 4px #1fa46333}
+.collage{position:relative;width:100%;max-width:540px;aspect-ratio:1;justify-self:end}
+.collage::before{content:"";position:absolute;inset:8% 2% 4% 12%;background:var(--m);border-radius:58% 42% 50% 50%/48% 56% 44% 52%;transform:rotate(-8deg)}
+.collage img{position:absolute;object-fit:cover;background:var(--p);display:block}
+.collage .gr{inset:4% 8% 10% 4%;width:88%;height:86%;border-radius:46% 54% 44% 56%/54% 46% 54% 46%;border:8px solid #fff}
+.collage .ch{width:36%;height:36%;border-radius:50%;border:6px solid #fff;box-shadow:0 12px 30px #43142a33}
+.collage .c1{left:-4%;bottom:2%;animation:flota 5s ease-in-out infinite}
+.collage .c2{right:-2%;top:-2%;animation:flota 5s ease-in-out -2.5s infinite}
+.sello{position:absolute;right:2%;bottom:12%;background:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 12px 30px #43142a2e;line-height:1.25}
+.sello small{display:block;font-size:13px;font-weight:800;color:var(--m);text-transform:uppercase;letter-spacing:.06em}
+.sello b{font-family:Lilita,Nunito,sans-serif;font-weight:400;font-size:22px}
+section{padding-block:clamp(40px,5vw,68px)}
+section:nth-of-type(even){background:var(--p)}
+h2{font-size:clamp(32px,4vw,44px);color:var(--m)}
+h2+p{margin:8px 0 26px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:30px 22px}
+article{display:flex;flex-direction:column;position:relative}
+article img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;display:block;background:var(--r)}
+article h3{font-size:24px;margin:14px 0 4px}
+article .pie{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+.precio{font-weight:900}.precio.c{font-weight:700;font-size:15px}
+.et{position:absolute;top:12px;left:12px;background:var(--a);font-weight:900;font-size:14px;padding:3px 12px;border-radius:14px}
+.cant{display:flex;align-items:center;background:var(--r);border-radius:23px;font-weight:900}
+.cant button{width:46px;padding:0;font-size:22px}.cant span{min-width:34px;text-align:center}
+.no img{filter:grayscale(1);opacity:.55}
+.solo{background:var(--m);color:#fff;border-radius:22px;padding:24px}
+.solo h3{font-size:36px;margin-top:0}.solo [data-c]>button{background:#fff;color:var(--o)}.solo [data-c]>button:hover{background:var(--a)}.solo .cant{color:var(--t)}
+#pasteleria .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+footer{background:var(--m);color:#fff;padding-block:clamp(40px,5vw,64px) 120px}
+footer h2{color:#fff;margin-bottom:24px}
+.loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px}
+.loc h3{font-size:26px;margin-bottom:6px}.loc a{font-weight:800;display:inline-block;padding-block:10px}
+.ab{font-weight:900;color:var(--a)}
+.nota{margin-top:30px;font-size:15px}
+#barra{position:fixed;inset:auto 0 max(16px,env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;pointer-events:none}
+#barra[hidden]{display:none}
+#barra button{pointer-events:auto;background:var(--t);min-height:56px;padding-inline:28px;border-radius:28px;font-size:18px;box-shadow:0 0 0 4px #fff}
+dialog{border:0;border-radius:26px;padding:26px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--t)}
+dialog::backdrop{background:#43142ab3}
+dialog h2{font-size:32px;margin-bottom:8px}
+#lista{list-style:none;margin:0 0 14px;padding:0}
+#lista li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:2px solid var(--p);font-weight:700}
+label{display:block;font-weight:800;margin-top:12px}
+input,select,textarea{width:100%;font:600 16px Nunito,sans-serif;color:inherit;min-height:46px;padding:10px 14px;border:2px solid var(--r);border-radius:14px;background:#fff;margin-top:4px}
+#enviar{width:100%;margin-top:18px;min-height:54px}
+#cerrar{width:100%;background:none;color:var(--o);margin-top:6px}#cerrar:hover{background:var(--p)}
+@media(max-width:860px){
+ .hero .in{grid-template-columns:1fr;gap:34px}
+ .collage{max-width:360px;justify-self:center}
+}
+@media(max-width:640px){
+ .acciones .btn{flex:1 1 auto}
+ .collage{max-width:300px}
+ .sello{right:-2%;bottom:6%;padding:8px 12px}.sello b{font-size:19px}
+ .grid{gap:22px}
+ article:not(.solo){display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px}
+ article:not(.solo) img{grid-row:1/4;aspect-ratio:1;border-radius:18px}
+ article:not(.solo) h3{font-size:21px;margin-top:0}article:not(.solo) p{font-size:16px;line-height:1.35}
+ article:not(.solo) .pie{flex-wrap:wrap;padding-top:6px;gap:4px 10px;align-self:end}
+ .et{top:8px;left:8px;padding:2px 9px;font-size:13px}
+ header .in{gap:8px;height:60px}header img{height:40px}nav a{padding:11px 7px;font-size:15px}
+}
+/* Pantalla de carga: el cono se llena a medida que bajan fotos y fuentes */
+#carga{display:none}
+.cargando{overflow:hidden}
+.cargando #carga{position:fixed;inset:0;z-index:20;background:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s}
+#carga.fin{opacity:0;pointer-events:none}
+#carga svg{width:min(44vw,180px);height:auto;animation:flota 1.8s ease-in-out infinite}
+#carga-nivel{transition:transform .35s ease-out}
+#carga p{font:800 18px Nunito,system-ui,sans-serif;color:var(--o)}
+@keyframes flota{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#carga svg,.collage img{animation:none}#carga,#carga-nivel{transition:none}}
+</style>
+</head>
+<body>
+<div id="carga">
+ <svg viewBox="0 0 256 256" width="180" height="180" aria-hidden="true">
+  <defs>
+   <g id="carga-forma" fill="currentColor">
+    <g stroke="currentColor" stroke-width="10" stroke-linejoin="round"><path d="M62 104L49 52L90 74L128 34L166 74L207 52L194 104Q128 130 62 104Z"/><path d="M71 128Q128 146 185 128L128 246Z"/></g>
+    <circle cx="45" cy="40" r="12"/><circle cx="128" cy="16" r="12"/><circle cx="211" cy="40" r="12"/>
+   </g>
+   <clipPath id="carga-lleno"><rect id="carga-nivel" width="256" height="256" style="transform:translateY(256px)"/></clipPath>
+  </defs>
+  <use href="#carga-forma" color="#FFFFFF"/>
+  <g clip-path="url(#carga-lleno)"><use href="#carga-forma" color="#DF1872"/><path d="M84 124L154 212M128 130L174 188" stroke="#FFC4DC" stroke-width="9" fill="none"/></g>
+ </svg>
+ <p role="status">Preparando los sabores… <span id="carga-pct" aria-hidden="true">0%</span></p>
+</div>
+<header><div class="in">
+ <a href="#inicio" aria-label="La Reina, inicio"><img src="logo/logo.svg" alt="La Reina" width="81" height="50"></a>
+ <nav aria-label="Categorías" id="nav"></nav>
+</div></header>
+<main>
+<div class="hero" id="inicio">
+ <div class="in">
+  <div>
+   <span class="chip"><i aria-hidden="true"></i>Heladería y pastelería · Copiapó</span>
+   <h1>Elige tu helado artesanal en <span>La Reina</span></h1>
+   <p class="bajada">Arma tu pedido, envíalo por WhatsApp y retíralo hoy en el local. Te confirmamos precio y disponibilidad.</p>
+   <div class="acciones"><a class="btn" href="#helados">Ver sabores</a><a class="btn sec" href="#locales">Horarios y locales</a></div>
+   <p id="estado"></p>
+  </div>
+  <div class="collage">
+   <img class="gr" src="fotos/pan-de-pascua.jpg" alt="Helado de Pan de Pascua" width="800" height="600" fetchpriority="high">
+   <img class="ch c1" src="fotos/lucuma-coco.jpg" alt="Helado de lúcuma con coco" width="800" height="600">
+   <img class="ch c2" src="fotos/chocolate-merken.jpg" alt="Helado de chocolate al merkén" width="800" height="600">
+   <p class="sello"><small>Sabor de temporada</small><b>Pan de Pascua</b></p>
+  </div>
+ </div>
+</div>
+<div id="catalogo"></div>
+</main>
+<footer id="locales"><div class="in">
+ <h2>Ven a vernos en Copiapó</h2>
+ <div class="loc" id="loc"></div>
+ <p class="nota">El horario puede cambiar en feriados. Coca-Cola y Oreo son marcas de sus respectivos dueños.</p>
+</div></footer>
+<div id="barra" hidden><button id="ver" type="button"></button></div>
+<dialog id="pedido" aria-labelledby="tit">
+ <h2 id="tit">Tu pedido</h2>
+ <ul id="lista"></ul>
+ <p id="total"></p>
+ <p id="aviso" role="status" hidden></p>
+ <label for="donde">¿Dónde lo quieres?</label><select id="donde"></select>
+ <div id="cuando"><label for="hora">Hora de retiro, hoy</label><select id="hora"></select></div>
+ <label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" maxlength="60" required>
+ <label for="notas">Comentarios (opcional)</label><textarea id="notas" rows="2" maxlength="300" placeholder="Formato, dedicatoria u otro detalle"></textarea>
+ <a class="btn" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+ <button type="button" id="cerrar">Seguir mirando</button>
+</dialog>
+<noscript><p class="in">Activa JavaScript para ver el catálogo, o escríbenos al +56 9 6411 7545.</p></noscript>
+<script src="datos.js"></script>
+<script src="mensaje.js"></script>
+<script>
+{
+const C=window.CATALOGO,$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const todos=new Map(C.categorias.flatMap(c=>c.productos).map(p=>[p.id,p]));
+const CLAVE='lareina-pedido';
+let carro={};
+try{for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem(CLAVE))||{}))if(todos.get(k)?.disponible&&Number.isInteger(v)&&v>0)carro[k]=Math.min(v,C.maximo_unidades)}catch{}
+
+const control=p=>!p.disponible?'<b>Agotado</b>':carro[p.id]
+ ?`<div class="cant"><button type="button" data-id="${esc(p.id)}" data-d="-1" aria-label="Quitar ${esc(p.nombre)}">−</button><span>${carro[p.id]}</span><button type="button" data-id="${esc(p.id)}" data-d="1" aria-label="Sumar ${esc(p.nombre)}">+</button></div>`
+ :`<button type="button" data-id="${esc(p.id)}" data-d="1" aria-label="Agregar ${esc(p.nombre)}">Agregar</button>`;
+const tarjeta=p=>`<article class="${p.foto?'':'solo'} ${p.disponible?'':'no'}">${p.foto?`<img src="fotos/${esc(p.foto)}" alt="${esc(p.nombre)}" width="800" height="600" loading="lazy">`:''}${p.etiqueta?`<span class="et">${esc(p.etiqueta)}</span>`:''}<h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p><div class="pie"><span class="precio ${p.precio?'':'c'}">${p.precio?pesos(p.precio):'Consultar precio'}</span><div data-c="${esc(p.id)}">${control(p)}</div></div></article>`;
+$('catalogo').innerHTML=C.categorias.map(c=>`<section id="${esc(c.id)}"><div class="in"><h2>${esc(c.nombre)}</h2><p>${esc(c.bajada)}</p><div class="grid">${c.productos.map(tarjeta).join('')}</div></div></section>`).join('');
+$('nav').innerHTML=C.categorias.map(c=>`<a href="#${esc(c.id)}">${esc(c.nombre.split(' ')[0])}</a>`).join('')+'<a href="#locales">Locales</a>';
+
+const ahora=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Santiago',hourCycle:'h23',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(Date.now()+(C.desfase||0)).map(x=>[x.type,x.value]));return{dia:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),hora:p.hour+':'+p.minute,fecha:`${p.year}-${p.month}-${p.day}`}};
+const horario=(l,t)=>t.fecha in C.fechas_especiales?C.fechas_especiales[t.fecha]:l.dias.includes(t.dia)?[l.abre,l.cierra]:null;
+const locales=()=>{const t=ahora();
+ const abiertos=C.locales.filter(l=>{const h=horario(l,t);return h&&t.hora>=h[0]&&t.hora<h[1]});
+ $('estado').innerHTML=abiertos.length?`<i class="on" aria-hidden="true"></i>Abierto ahora: ${abiertos.map(l=>esc(l.nombre)).join(' y ')}`:'<i aria-hidden="true"></i>Cerrado ahora. Mira los horarios abajo.';
+ $('loc').innerHTML=C.locales.map(l=>{const h=horario(l,t),ab=h&&t.hora>=h[0]&&t.hora<h[1];
+ return `<div><h3>${esc(l.nombre)}</h3><p>${esc(l.textoDias)}, ${esc(l.abre)} a ${esc(l.cierra)}</p><p class="ab">${ab?'Abierto ahora':'Cerrado ahora'}</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.nombre+', Copiapó, Chile')}">Cómo llegar</a></div>`}).join('')
+ +`<div><h3>Escríbenos</h3><p>También estamos en PedidosYa.</p><a target="_blank" rel="noopener" href="https://wa.me/${esc(C.whatsapp)}">WhatsApp ${esc('+'+C.whatsapp.replace(/^(56)(9)(\d{4})(\d{4})$/,'$1 $2 $3 $4'))}</a><br><a target="_blank" rel="noopener" href="${esc(C.instagram)}">Instagram</a></div>`};
+locales();setInterval(locales,60000);
+
+const lineas=()=>Object.entries(carro).map(([id,n])=>({p:todos.get(id),n}));
+const total=()=>{const l=lineas();return l.length&&l.every(x=>x.p.precio)?l.reduce((s,x)=>s+x.p.precio*x.n,0):null};
+const min=h=>h.slice(0,2)*60+ +h.slice(3),hhmm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const opciones=(sel,html)=>{const v=sel.dataset.elegido;if(sel.dataset.html!==html){sel.dataset.html=html;sel.innerHTML=html;if([...sel.options].some(o=>o.value===v))sel.value=v}};
+// Solo ofrece los locales que venden todo lo elegido y las horas que aún quedan hoy.
+const retiro=()=>{
+ const t=ahora(),sirven=C.locales.filter(l=>lineas().every(x=>!x.p.local||x.p.local===l.id));
+ opciones($('donde'),sirven.map(l=>`<option value="${esc(l.id)}">Retiro en ${esc(l.nombre)}</option>`).join('')+'<option value="">Quiero consultar por envío</option>');
+ const l=sirven.find(l=>l.id===$('donde').value),h=l&&horario(l,t),horas=[];
+ // 5 minutos extra para alcanzar a enviar el mensaje
+ if(h)for(let m=Math.ceil(Math.max(min(h[0]),min(t.hora)+C.minutos_preparacion+5)/15)*15;m<=min(h[1]);m+=15)horas.push(hhmm(m));
+ opciones($('hora'),horas.map(x=>`<option>${x}</option>`).join(''));
+ $('cuando').hidden=!horas.length;
+ const a=!sirven.length?'Elegiste productos que se retiran en locales distintos. Haz un pedido por cada local.':l&&!horas.length?`Hoy ya no hay retiro en ${l.nombre}. Los pedidos son para el mismo día.`:'';
+ $('aviso').textContent=a;$('aviso').hidden=!a;return l};
+const enlace=()=>{const l=retiro();
+ const m=armarMensaje({tienda:C.nombre,lineas:lineas().map(x=>({cantidad:x.n,nombre:x.p.nombre,precio:x.p.precio})),total:total(),local:l?.nombre,hora:$('hora').value,nombre:$('nombre').value,notas:$('notas').value});
+ $('enviar').href=`${C.chat||`https://wa.me/${C.whatsapp}`}?text=${encodeURIComponent(m)}`};
+const pintar=()=>{
+ document.querySelectorAll('[data-c]').forEach(e=>e.innerHTML=control(todos.get(e.dataset.c)));
+ const n=Object.values(carro).reduce((a,b)=>a+b,0),t=total();
+ $('barra').hidden=!n;$('ver').textContent=`Ver pedido (${n})`;
+ $('lista').innerHTML=lineas().map(x=>`<li><span>${esc(x.p.nombre)}</span>${control(x.p)}</li>`).join('');
+ $('total').innerHTML=t?`<b>Total: ${pesos(t)}</b>`:'El local te confirma el precio por WhatsApp.';
+ if(!n&&$('pedido').open)$('pedido').close();
+ enlace();try{localStorage.setItem(CLAVE,JSON.stringify(carro))}catch{}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;
+ const{id,d}=b.dataset,caja=b.closest('#lista')?'#lista':'#catalogo';
+ const otros=Object.entries(carro).reduce((a,[k,v])=>a+(k===id?0:v),0);
+ const n=Math.min((carro[id]||0)+Number(d),C.maximo_unidades-otros);if(n>0)carro[id]=n;else delete carro[id];pintar();
+ const s=`${caja} button[data-id="${CSS.escape(id)}"]`;(document.querySelector(`${s}[data-d="${d}"]`)||document.querySelector(s))?.focus({preventScroll:true})});
+$('ver').onclick=()=>{enlace();$('pedido').showModal()};$('cerrar').onclick=()=>$('pedido').close();
+for(const i of['donde','hora','nombre','notas'])$(i).addEventListener('input',e=>{e.target.dataset.elegido=e.target.value;enlace()});
+$('enviar').addEventListener('click',e=>{enlace();if(!$('nombre').value.trim()){e.preventDefault();$('nombre').reportValidity()}});
+pintar();
+}
+// Muestra el catálogo solo cuando bajaron todas las fotos y las fuentes. Una foto que falla no lo bloquea.
+{
+const raiz=document.documentElement,caja=document.getElementById('carga');
+const nivel=document.getElementById('carga-nivel'),pct=document.getElementById('carga-pct');
+const fotos=new Set([...document.images].map(i=>i.src));
+document.querySelectorAll('svg image').forEach(i=>fotos.add(new URL(i.getAttribute('href'),location.href).href));
+const bajar=u=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=u});
+const tareas=[...[...fotos].map(bajar),...(document.fonts?['1em Lilita','1em Nunito'].map(f=>document.fonts.load(f)):[])];
+let hechas=0,listo=false;
+const mostrar=p=>{nivel.style.transform=`translateY(${Math.round(256*(1-p))}px)`;pct.textContent=Math.round(p*100)+'%'};
+const terminar=()=>{if(listo)return;listo=true;mostrar(1);
+ setTimeout(()=>{caja.classList.add('fin');
+  setTimeout(()=>{raiz.classList.remove('cargando');caja.remove()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:460)},350)};
+tareas.forEach(t=>Promise.resolve(t).catch(()=>{}).then(()=>mostrar(++hechas/tareas.length)));
+Promise.allSettled(tareas).then(terminar);
+setTimeout(terminar,15000); // con internet muy lento, no esperar para siempre
+}
+</script>
+</body>
+</html>

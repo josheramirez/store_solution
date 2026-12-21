@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/logo/logo.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedidos</title>
+<style>
+  :root { color-scheme: light; --tinta: #23201d; --suave: #6b645d; --linea: #ddd6ce; --fondo: #f6f3ef; --acento: #a3264f; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.45 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--linea); }
+  h1 { margin: 0; font-size: 22px; }
+  #error { padding: 12px 20px; background: #8c1d18; color: #fff; font-weight: 600; }
+  main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 20px; align-items: start; }
+  h2 { margin: 0 0 10px; font-size: 17px; }
+  .vacio { color: var(--suave); margin: 0; }
+  article { background: #fff; border: 1px solid var(--linea); border-radius: 8px; padding: 14px; margin-bottom: 12px; overflow-wrap: anywhere; }
+  article.atrasado { border-color: #b3261e; }
+  .cabeza { display: flex; justify-content: space-between; gap: 12px; font-size: 18px; font-weight: 700; }
+  article p { margin: 4px 0; }
+  ul { margin: 10px 0; padding-left: 20px; }
+  .alerta { color: #a11c15; font-weight: 600; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button { min-height: 44px; padding: 0 16px; border: 1px solid #8d857c; border-radius: 6px; background: #fff; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  button.principal { background: var(--acento); border-color: var(--acento); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #2563a8; outline-offset: 2px; }
+  a { color: var(--acento); }
+  details { padding: 0 20px 24px; }
+  #disponibilidad { padding: 8px 20px; background: #fff; border-bottom: 1px solid var(--linea); }
+  #disponibilidad h2 { margin: 12px 0 8px; }
+  .interruptores { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  button.agotado { background: #a11c15; border-color: #a11c15; color: #fff; }
+  .producto { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--linea); }
+  .producto b { flex: 1 1 180px; }
+  input, select { min-height: 44px; padding: 0 10px; border: 1px solid #8d857c; border-radius: 6px; background: #fff; color: inherit; font: inherit; }
+  .producto input { width: 110px; }
+  .ventas { margin: 0; padding: 16px 20px 0; font-weight: 600; }
+  summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; padding: 16px; } }
+</style>
+</head>
+<body>
+<header><h1>Pedidos</h1><label>Local <select id="local"><option value="">Todos</option></select></label><button id="sonido">Activar sonido</button></header>
+<div id="error" role="alert" hidden></div>
+<details id="disponibilidad">
+  <summary>Precios y agotados (<span id="n-agotados">0</span> agotados)</summary>
+  <p class="vacio">Los cambios llegan de inmediato al catálogo web y al chatbot. Deja el precio vacío si prefieres enviarlo en cada pedido.</p>
+  <div id="caja-sabores" hidden><h2>Sabores</h2><div id="sabores" class="interruptores"></div></div>
+  <h2>Productos</h2><div id="productos"></div>
+</details>
+<p id="ventas" class="ventas"></p>
+<main>
+  <section><h2>Nuevos (<span id="n-pendiente">0</span>)</h2><div id="pendiente"></div></section>
+  <section><h2>En preparación (<span id="n-aceptado">0</span>)</h2><div id="aceptado"></div></section>
+  <section><h2>Listos para retirar (<span id="n-listo">0</span>)</h2><div id="listo"></div></section>
+</main>
+<details><summary>Terminados en las últimas 24 horas (<span id="n-terminados">0</span>)</summary><div id="terminados"></div></details>
+<script src="/panel/panel.js"></script>
+</body>
+</html>

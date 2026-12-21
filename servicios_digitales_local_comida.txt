@@ -1,0 +1,81 @@
+SERVICIOS DIGITALES PARA UN PEQUEÑO LOCAL DE COMIDA
+===================================================
+
+[*] = los que ofrecería primero: son simples de entregar y el dueño nota
+      rápido el resultado.
+
+1. QUE LOS CLIENTES LO ENCUENTREN
+  [*] Perfil de Google Maps: horario, fotos, carta, teléfono y ubicación
+  [*] Código QR para pedir reseñas, y ayuda para responderlas
+  -   Página web sencilla con carta, mapa y botón de WhatsApp
+  -   Configuración de Instagram, Facebook y TikTok
+
+2. CARTA Y PEDIDOS
+  [*] Carta digital con QR, fácil de actualizar
+  [*] WhatsApp Business: catálogo, respuestas rápidas y mensajes automáticos
+  [*] Pedidos en línea para retiro o despacho, sin comisión por pedido
+  -   Alta y gestión en apps de delivery
+  -   Pedido desde la mesa con QR
+  -   Reservas en línea y pedidos anticipados para colaciones o eventos
+
+3. COBROS Y BOLETAS
+  -   Pago con tarjeta, QR o enlace de pago
+  -   Instalación de punto de venta
+  -   Configuración de boleta electrónica con un proveedor existente
+  -   Cuadre de caja diario y registro de propinas
+
+4. COCINA Y OPERACIÓN
+  -   Pantalla o impresora de comandas
+  -   Control de ingredientes, mermas y vencimientos
+  [*] Cálculo de costo y margen por plato
+  -   Lista de compras y control de proveedores
+  -   Turnos y asistencia del personal
+  -   Seguimiento de repartos propios
+
+5. MARKETING Y CLIENTES FRECUENTES
+  -   Fotos y videos cortos de los platos
+  -   Diseño de logo, carta, promociones y publicaciones
+  -   Administración mensual de redes sociales
+  -   Publicidad pagada dirigida a la zona
+  -   Tarjeta de fidelización digital, cupones y gift cards
+  -   Promociones por WhatsApp a clientes que aceptaron recibirlas
+
+6. AUTOMATIZACIÓN Y REPORTES
+  -   Reporte semanal: ventas, platos más vendidos y horas de mayor demanda
+  -   Asistente automático para preguntas frecuentes y pedidos
+  -   Encuesta de satisfacción después de la compra
+
+7. SOPORTE TÉCNICO
+  -   Wi-Fi separado para clientes y caja
+  -   Cámaras, respaldos y seguridad de cuentas
+  -   Capacitación del personal y soporte mensual
+
+
+CÓMO VENDERLOS
+==============
+No muestres la lista completa, porque abruma. Ofrece tres paquetes
+(precios para probar, son estimaciones):
+
+
+┌─────────────┬─────────────────────────────────────────────┬───────────────────────────────────┐
+│   Paquete   │                   Incluye                   │  Precio para probar (estimación   │
+│             │                                             │               mía)                │
+├─────────────┼─────────────────────────────────────────────┼───────────────────────────────────┤
+│ Presencia   │ Google Maps, QR de reseñas y carta digital  │ $50.000–$80.000, pago único       │
+├─────────────┼─────────────────────────────────────────────┼───────────────────────────────────┤
+│ Pedidos     │ Lo anterior, más WhatsApp Business y        │ $100.000–$150.000 +               │
+│             │ pedidos en línea                            │ $15.000–$25.000 al mes            │
+├─────────────┼─────────────────────────────────────────────┼───────────────────────────────────┤
+│ Crecimiento │ Lo anterior, más fotos, promociones,        │ Instalación + $60.000–$120.000 al │
+│             │ fidelización y reporte                      │  mes                              │
+└─────────────┴─────────────────────────────────────────────┴───────────────────────────────────┘
+
+Los costos de publicidad, equipos y licencias se cobran aparte.
+
+Empieza por el paquete PEDIDOS. Como programas, puedes crear una sola
+plataforma de carta y pedidos, reutilizarla en cada local y cobrar una
+mensualidad. Usa PRESENCIA como entrada para los dueños que todavía dudan.
+
+Para abrir la conversación, pregunta:
+"¿Cuántos pedidos se le pierden por no alcanzar a contestar el teléfono
+o WhatsApp?"
