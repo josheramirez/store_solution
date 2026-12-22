@@ -74,8 +74,12 @@ export function crearPedidos({ negocio, ruta = ":memory:", reloj = Date.now }) {
         error(`${p.nombre} solo se retira en ${negocio.locales.find((l) => l.id === p.local).nombre}. Cada pedido se retira en un solo local.`);
       }
       if (!Number.isInteger(cantidad) || cantidad < 1) error(`Cantidad inválida de ${p.nombre}.`);
-      if (!Array.isArray(sabores) || sabores.length > p.max_sabores) error(`${p.nombre} admite máximo ${p.max_sabores} sabores.`);
-      if (p.max_sabores > 0 && !sabores.length) error(`Falta elegir los sabores de ${p.nombre}.`);
+      if (!Array.isArray(sabores)) error(`Sabores inválidos de ${p.nombre}.`);
+      const frutales = sabores.filter((s) => negocio.sabores.find((x) => x.nombre === s)?.frutal).length;
+      const cremas = sabores.length - frutales;
+      if (cremas > p.max_sabores) error(`${p.nombre} admite máximo ${p.max_sabores} sabores.`);
+      if (p.max_sabores > 0 && !cremas) error(`Falta elegir los sabores de ${p.nombre}.`);
+      if (frutales !== p.frutales) error(p.frutales ? `${p.nombre} lleva ${p.frutales} frutales y hay ${frutales}. Se pueden repetir.` : `${p.nombre} no lleva frutales.`);
       for (const s of sabores) {
         const sabor = negocio.sabores.find((x) => x.nombre === s);
         if (!sabor) error(`No existe el sabor "${s}".`);

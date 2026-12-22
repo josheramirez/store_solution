@@ -4,6 +4,7 @@
 //   foto:        archivo dentro de fotos/. Sin foto se muestra solo el nombre.
 //   local:       id del local donde se vende, o null si se puede retirar en cualquiera.
 //   max_sabores: solo si el cliente debe elegir sabores (por ejemplo, 2 en un barquillo doble).
+//   frutales:    solo en promos: cuántos frutales debe elegir. Se pueden repetir.
 window.CATALOGO = {
   nombre: "La Reina",
   ciudad: "Copiapó",
@@ -25,8 +26,42 @@ window.CATALOGO = {
     { id: "mayo", nombre: "19 de Mayo 851", dias: [0, 1, 2, 3, 4, 5, 6], textoDias: "Lunes a domingo", abre: "13:00", cierra: "19:00" },
     { id: "atacama", nombre: "Atacama 411, local 3", dias: [1, 2, 3, 4, 5], textoDias: "Lunes a viernes", abre: "11:00", cierra: "18:00" },
   ],
-  // Precios de PedidosYa (21-12-2026) en potes, bolsitas y pan de pascua 1 kilo. En el resto son ESTIMADOS a partir de esos: POR CONFIRMAR.
-  // POR CONFIRMAR también en qué local se venden potes, bolsitas y pan de pascua 1 kilo (local: null = cualquiera).
+  // Sabores que el cliente elige en los productos con max_sabores. Lo agotado se marca en el panel.
+  // Lista armada con los productos del catálogo: POR CONFIRMAR cuáles se venden realmente en pote.
+  sabores: [
+    // De los helados de la casa
+    { nombre: "Pan de Pascua", disponible: true },
+    { nombre: "Vainilla Oriental", disponible: true },
+    { nombre: "Lúcuma con Coco", disponible: true },
+    { nombre: "Membrillo", disponible: true },
+    { nombre: "Torta Chajá", disponible: true },
+    { nombre: "Chocolate al Merkén", disponible: true },
+    { nombre: "Coca-Cola", disponible: true },
+    { nombre: "Piscola", disponible: true },
+    // De las bolsitas de crema
+    { nombre: "Lúcuma manjar", disponible: true },
+    { nombre: "Plátano manjar", disponible: true },
+    { nombre: "Chocolate Dubai", disponible: true },
+    { nombre: "Oreo", disponible: true },
+    { nombre: "Stracciatella", disponible: true },
+    { nombre: "Chocolate", disponible: true },
+    { nombre: "Coco", disponible: true },
+    { nombre: "Manjar", disponible: true },
+    { nombre: "Frutilla crema", disponible: true },
+    { nombre: "Yogur de frambuesa", disponible: true },
+    // De las paletas y la chirimoya
+    { nombre: "Menta Chips", disponible: true },
+    { nombre: "Chirimoya Enamorada", disponible: true },
+    // De las bolsitas frutales. Maracuyá no está porque es premium y cuesta más: POR CONFIRMAR si entra en las promos.
+    { nombre: "Frutal Piña", frutal: true, disponible: true },
+    { nombre: "Frutal Melón", frutal: true, disponible: true },
+    { nombre: "Frutal Flipy", frutal: true, disponible: true },
+    { nombre: "Frutal Mango", frutal: true, disponible: true },
+    { nombre: "Frutal Frambuesa", frutal: true, disponible: true },
+    { nombre: "Frutal Frutilla", frutal: true, disponible: true },
+  ],
+  // Precios de PedidosYa (21-12-2026) en potes, bolsitas y pan de pascua 1 kilo. El resto se estimó a partir de esos y quedó aprobado.
+  // Potes, bolsitas y pan de pascua 1 kilo se venden en ambos locales (local: null).
   categorias: [
     {
       id: "helados", nombre: "Helados", bajada: "Sabores de la casa, en 19 de Mayo 851.",
@@ -42,12 +77,12 @@ window.CATALOGO = {
       ],
     },
     {
-      id: "potes", nombre: "Potes y promos", bajada: "Helado para llevar. Elige tus sabores y escríbelos en los comentarios del pedido.",
+      id: "potes", nombre: "Potes y promos", bajada: "Helado para llevar. Elige tus sabores al agregarlos al pedido.",
       productos: [
-        { id: "medio-litro", nombre: "Medio litro de helado", descripcion: "Pote de 500cc de helado artesanal. La medida perfecta para disfrutar de una pausa dulce. Elige hasta 3 sabores. Escribe los sabores en los comentarios.", precio: 7000, local: null, disponible: true },
-        { id: "promo-medio-litro-4-frutales", nombre: "Promo medio litro helado + 4 frutales a elección", descripcion: "Lleva un pote de 500cc de helado artesanal (elige hasta 3 sabores) y 4 frutales a elección. Escribe los sabores y frutales en los comentarios.", precio: 10000, local: null, disponible: true },
-        { id: "promo-1-litro-5-frutales", nombre: "Promo 1 litro de helado + 5 frutales a elección", descripcion: "Lleva un pote de 1 litro de helado artesanal (elige hasta 3 sabores) y 5 frutales a elección. Escribe los sabores y frutales en los comentarios.", precio: 14000, local: null, disponible: true },
-        { id: "pote-familiar-1-litro", nombre: "Pote familiar 1 litro", descripcion: "Un litro de helado artesanal. Ideal para compartir momentos especiales. Elige hasta 4 sabores. Escribe los sabores en los comentarios.", precio: 15000, local: null, disponible: true },
+        { id: "medio-litro", nombre: "Medio litro de helado", descripcion: "Pote de 500cc de helado artesanal. La medida perfecta para disfrutar de una pausa dulce. Elige hasta 3 sabores.", max_sabores: 3, precio: 7000, local: null, disponible: true },
+        { id: "promo-medio-litro-4-frutales", nombre: "Promo medio litro helado + 4 frutales a elección", descripcion: "Lleva un pote de 500cc de helado artesanal (elige hasta 3 sabores) y 4 frutales a elección.", max_sabores: 3, frutales: 4, precio: 10000, local: null, disponible: true },
+        { id: "promo-1-litro-5-frutales", nombre: "Promo 1 litro de helado + 5 frutales a elección", descripcion: "Lleva un pote de 1 litro de helado artesanal (elige hasta 3 sabores) y 5 frutales a elección.", max_sabores: 3, frutales: 5, precio: 14000, local: null, disponible: true },
+        { id: "pote-familiar-1-litro", nombre: "Pote familiar 1 litro", descripcion: "Un litro de helado artesanal. Ideal para compartir momentos especiales. Elige hasta 4 sabores.", max_sabores: 4, precio: 15000, local: null, disponible: true },
       ],
     },
     {

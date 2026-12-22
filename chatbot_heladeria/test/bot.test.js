@@ -195,8 +195,8 @@ test("lo agotado en el panel llega al bot y sobrevive a un reinicio", async (t) 
   pedidos.cambiarDisponibilidad("sabores", "Pistacho", true);
   assert.match(pedidos.confirmar("a"), /Lúcuma no está disponible/);
   await bot.responder("a", "¿tienen lúcuma?");
-  assert.match(solicitudes[0].messages.at(-1).content, /Agotado ahora: Pistacho, Milkshake\./);
-  assert.match(solicitudes[1].messages.at(-1).content, /Agotado ahora: Lúcuma, Milkshake\./);
+  assert.match(solicitudes[0].messages.at(-1).content, /Agotado ahora: sabor Pistacho, Milkshake\./);
+  assert.match(solicitudes[1].messages.at(-1).content, /Agotado ahora: sabor Lúcuma, Milkshake\./);
   assert.deepEqual(solicitudes[0].system, solicitudes[1].system);
   assert.doesNotMatch(solicitudes[0].system[0].text, /"disponible"/);
   for (const args of [["sabores", "Nada", false], ["constructor", "Lúcuma", false], ["sabores", "Lúcuma", "no"]]) {
@@ -358,6 +358,29 @@ test("el catálogo real se entiende completo", () => {
     const t = mensajeWeb({ tienda: real.nombre, lineas: [{ cantidad: 1, nombre: p.nombre, precio: 1000 }], local: local.nombre });
     assert.deepEqual(leerPedidoWeb(t, real).pedido.items, [{ producto: p.nombre, cantidad: 1, sabores: [] }]);
   }
+});
+
+test("pedido del catálogo con sabores y frutales", async () => {
+  const { bot, pedidos, solicitudes, negocio } = armar([], cargarNegocio());
+  const promo = "Promo medio litro helado + 4 frutales a elección";
+  const pedir = (id, sabores, nombre = promo, precio = 10000) => bot.responder(id, mensajeWeb({
+    tienda: negocio.nombre, lineas: [{ cantidad: 1, nombre, precio, sabores }], total: precio, local: "19 de Mayo 851",
+  }));
+  const pina = Array(4).fill("Frutal Piña");
+  assert.match((await pedir("a", ["Oreo", "Coco", ...pina])).texto, /Recibimos tu pedido #1/);
+  assert.deepEqual(pedidos.listar()[0].items, [`1 × ${promo} (Oreo, Coco, ${pina.join(", ")})`]);
+  for (const s of negocio.sabores.filter((x) => !x.frutal)) {
+    assert.match((await pedir(s.nombre, [s.nombre], "Pote familiar 1 litro", 15000)).texto, /Recibimos/);
+  }
+  assert.equal(solicitudes.length, 0);
+  await pedir("b", ["Oreo", "Frutal Piña"]); // faltan frutales
+  await pedir("c", pina); // falta el sabor
+  await pedir("d", ["Oreo", "Frutal Piña"], "Medio litro de helado", 7000); // no lleva frutales
+  await pedir("e", ["Oreo", "Coco", "Manjar", "Membrillo"], "Medio litro de helado", 7000);
+  pedidos.cambiarDisponibilidad("sabores", "Oreo", false);
+  await pedir("f", ["Oreo"], "Medio litro de helado", 7000);
+  assert.equal(solicitudes.length, 5); // lo resuelve el modelo conversando
+  assert.match(JSON.stringify(solicitudes.at(-1).messages), /Agotado ahora: sabor Oreo/);
 });
 
 test("pedido sin precio: el local lo envía y el cliente lo acepta o no", async (t) => {

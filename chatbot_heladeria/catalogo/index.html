@@ -83,11 +83,19 @@ dialog{border:0;border-radius:26px;padding:26px;width:min(480px,calc(100vw - 24p
 dialog::backdrop{background:#43142ab3}
 dialog h2{font-size:32px;margin-bottom:8px}
 #lista{list-style:none;margin:0 0 14px;padding:0}
-#lista li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:2px solid var(--p);font-weight:700}
+#lista .cant{flex:none}#lista li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:2px solid var(--p);font-weight:700}
 label{display:block;font-weight:800;margin-top:12px}
 input,select,textarea{width:100%;font:600 16px Nunito,sans-serif;color:inherit;min-height:46px;padding:10px 14px;border:2px solid var(--r);border-radius:14px;background:#fff;margin-top:4px}
+#sabores fieldset{border:0;margin:0 0 16px;padding:0}#sabores legend{font-weight:900;padding:0;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{margin:0;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--p);cursor:pointer;position:relative}
+.op input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:inherit}
+.op:has(:checked){background:var(--m);color:#fff}.op:has(:disabled){opacity:.5;cursor:not-allowed}.op:has(:focus-visible){outline:3px solid var(--t);outline-offset:2px}
+.fr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;font-weight:700}
+.cant button:disabled,#agregar:disabled{opacity:.45;cursor:not-allowed}
+#agregar{width:100%;min-height:54px}#lista small{display:block;font-weight:600}
 #enviar{width:100%;margin-top:18px;min-height:54px}
-#cerrar{width:100%;background:none;color:var(--o);margin-top:6px}#cerrar:hover{background:var(--p)}
+#cerrar,#volver{width:100%;background:none;color:var(--o);margin-top:6px}#cerrar:hover,#volver:hover{background:var(--p)}
 @media(max-width:860px){
  .hero .in{grid-template-columns:1fr;gap:34px}
  .collage{max-width:360px;justify-self:center}
@@ -173,7 +181,13 @@ input,select,textarea{width:100%;font:600 16px Nunito,sans-serif;color:inherit;m
  <a class="btn" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a>
  <button type="button" id="cerrar">Seguir mirando</button>
 </dialog>
-<noscript><p class="in">Activa JavaScript para ver el catálogo, o escríbenos al +56 9 6411 7545.</p></noscript>
+<dialog id="sabores" aria-labelledby="sab-tit">
+ <h2 id="sab-tit"></h2>
+ <div id="sab-ops"></div>
+ <button type="button" id="agregar"></button>
+ <button type="button" id="volver">Volver</button>
+</dialog>
+<noscript><p class="in">Activa JavaScript para ver el catálogo, o escríbenos por WhatsApp al +15556516515.</p></noscript>
 <script src="datos.js"></script>
 <script src="mensaje.js"></script>
 <script>
@@ -183,11 +197,18 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
 const pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 const todos=new Map(C.categorias.flatMap(c=>c.productos).map(p=>[p.id,p]));
 const CLAVE='lareina-pedido';
+// Clave del carro: el id, o "id|sabor,sabor" si el producto lleva sabores. Cada combinación es una línea.
+const sabores=C.sabores||[],conSabores=p=>!!(p.max_sabores||p.frutales);
+const leer=k=>{const[id,s]=k.split('|');return{p:todos.get(id),s:s?s.split(','):[]}};
+const sirve=(p,s)=>{const x=s.map(n=>sabores.find(y=>y.nombre===n&&y.disponible));if(x.includes(undefined))return false;
+ const f=x.filter(y=>y.frutal).length,c=x.length-f;return f===(p.frutales||0)&&c<=(p.max_sabores||0)&&(c>0||!p.max_sabores)};
 let carro={};
-try{for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem(CLAVE))||{}))if(todos.get(k)?.disponible&&Number.isInteger(v)&&v>0)carro[k]=Math.min(v,C.maximo_unidades)}catch{}
+try{for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem(CLAVE))||{}))if(leer(k).p?.disponible&&sirve(leer(k).p,leer(k).s)&&Number.isInteger(v)&&v>0)carro[k]=Math.min(v,C.maximo_unidades)}catch{}
 
-const control=p=>!p.disponible?'<b>Agotado</b>':carro[p.id]
- ?`<div class="cant"><button type="button" data-id="${esc(p.id)}" data-d="-1" aria-label="Quitar ${esc(p.nombre)}">−</button><span>${carro[p.id]}</span><button type="button" data-id="${esc(p.id)}" data-d="1" aria-label="Sumar ${esc(p.nombre)}">+</button></div>`
+const control=(p,k=p.id)=>!p.disponible?'<b>Agotado</b>':conSabores(p)&&k===p.id
+ ?`<button type="button" data-elegir="${esc(p.id)}" aria-label="Elegir sabores de ${esc(p.nombre)}">${Object.keys(carro).some(x=>leer(x).p===p)?'Agregar otro':'Elegir sabores'}</button>`
+ :carro[k]
+ ?`<div class="cant"><button type="button" data-id="${esc(k)}" data-d="-1" aria-label="Quitar ${esc(p.nombre)}">−</button><span>${carro[k]}</span><button type="button" data-id="${esc(k)}" data-d="1" aria-label="Sumar ${esc(p.nombre)}">+</button></div>`
  :`<button type="button" data-id="${esc(p.id)}" data-d="1" aria-label="Agregar ${esc(p.nombre)}">Agregar</button>`;
 const tarjeta=p=>`<article class="${p.foto?'':'solo'} ${p.disponible?'':'no'}">${p.foto?`<img src="fotos/${esc(p.foto)}" alt="${esc(p.nombre)}" width="800" height="600" loading="lazy">`:''}${p.etiqueta?`<span class="et">${esc(p.etiqueta)}</span>`:''}<h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p><div class="pie"><span class="precio ${p.precio?'':'c'}">${p.precio?pesos(p.precio):'Consultar precio'}</span><div data-c="${esc(p.id)}">${control(p)}</div></div></article>`;
 $('catalogo').innerHTML=C.categorias.map(c=>`<section id="${esc(c.id)}"><div class="in"><h2>${esc(c.nombre)}</h2><p>${esc(c.bajada)}</p><div class="grid">${c.productos.map(tarjeta).join('')}</div></div></section>`).join('');
@@ -203,7 +224,7 @@ const locales=()=>{const t=ahora();
  +`<div><h3>Escríbenos</h3><p>También estamos en PedidosYa.</p><a target="_blank" rel="noopener" href="https://wa.me/${esc(C.whatsapp)}">WhatsApp ${esc('+'+C.whatsapp.replace(/^(56)(9)(\d{4})(\d{4})$/,'$1 $2 $3 $4'))}</a><br><a target="_blank" rel="noopener" href="${esc(C.instagram)}">Instagram</a></div>`};
 locales();setInterval(locales,60000);
 
-const lineas=()=>Object.entries(carro).map(([id,n])=>({p:todos.get(id),n}));
+const lineas=()=>Object.entries(carro).map(([k,n])=>({...leer(k),k,n}));
 const total=()=>{const l=lineas();return l.length&&l.every(x=>x.p.precio)?l.reduce((s,x)=>s+x.p.precio*x.n,0):null};
 const min=h=>h.slice(0,2)*60+ +h.slice(3),hhmm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const opciones=(sel,html)=>{const v=sel.dataset.elegido;if(sel.dataset.html!==html){sel.dataset.html=html;sel.innerHTML=html;if([...sel.options].some(o=>o.value===v))sel.value=v}};
@@ -219,13 +240,13 @@ const retiro=()=>{
  const a=!sirven.length?'Elegiste productos que se retiran en locales distintos. Haz un pedido por cada local.':l&&!horas.length?`Hoy ya no hay retiro en ${l.nombre}. Los pedidos son para el mismo día.`:'';
  $('aviso').textContent=a;$('aviso').hidden=!a;return l};
 const enlace=()=>{const l=retiro();
- const m=armarMensaje({tienda:C.nombre,lineas:lineas().map(x=>({cantidad:x.n,nombre:x.p.nombre,precio:x.p.precio})),total:total(),local:l?.nombre,hora:$('hora').value,nombre:$('nombre').value,notas:$('notas').value});
+ const m=armarMensaje({tienda:C.nombre,lineas:lineas().map(x=>({cantidad:x.n,nombre:x.p.nombre,sabores:x.s,precio:x.p.precio})),total:total(),local:l?.nombre,hora:$('hora').value,nombre:$('nombre').value,notas:$('notas').value});
  $('enviar').href=`${C.chat||`https://wa.me/${C.whatsapp}`}?text=${encodeURIComponent(m)}`};
 const pintar=()=>{
  document.querySelectorAll('[data-c]').forEach(e=>e.innerHTML=control(todos.get(e.dataset.c)));
  const n=Object.values(carro).reduce((a,b)=>a+b,0),t=total();
  $('barra').hidden=!n;$('ver').textContent=`Ver pedido (${n})`;
- $('lista').innerHTML=lineas().map(x=>`<li><span>${esc(x.p.nombre)}</span>${control(x.p)}</li>`).join('');
+ $('lista').innerHTML=lineas().map(x=>`<li><span>${esc(x.p.nombre)}${x.s.length?`<small>${esc(x.s.join(', '))}</small>`:''}</span>${control(x.p,x.k)}</li>`).join('');
  $('total').innerHTML=t?`<b>Total: ${pesos(t)}</b>`:'El local te confirma el precio por WhatsApp.';
  if(!n&&$('pedido').open)$('pedido').close();
  enlace();try{localStorage.setItem(CLAVE,JSON.stringify(carro))}catch{}
@@ -235,6 +256,27 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]'
  const otros=Object.entries(carro).reduce((a,[k,v])=>a+(k===id?0:v),0);
  const n=Math.min((carro[id]||0)+Number(d),C.maximo_unidades-otros);if(n>0)carro[id]=n;else delete carro[id];pintar();
  const s=`${caja} button[data-id="${CSS.escape(id)}"]`;(document.querySelector(`${s}[data-d="${d}"]`)||document.querySelector(s))?.focus({preventScroll:true})});
+// Selección de sabores: cremas sin repetir, frutales en cantidad exacta y con repetición.
+let eligiendo=null,cuenta={};
+const pintarSabores=()=>{const p=eligiendo,suma=f=>sabores.reduce((a,s)=>a+(!!s.frutal===f?cuenta[s.nombre]||0:0),0),c=suma(false),f=suma(true),mf=p.frutales||0,mc=p.max_sabores||0;
+ const lleno=Object.values(carro).reduce((a,b)=>a+b,0)>=C.maximo_unidades;
+ $('sab-ops').querySelectorAll('input').forEach(i=>{i.checked=!!cuenta[i.value];i.disabled=i.dataset.no==='1'||(!i.checked&&c>=mc)});
+ $('sab-ops').querySelectorAll('[data-f]').forEach(b=>{const n=cuenta[b.dataset.f]||0;b.disabled=b.dataset.p==='1'?b.dataset.no==='1'||f>=mf:!n});
+ $('sab-ops').querySelectorAll('[data-n]').forEach(e=>e.textContent=cuenta[e.dataset.n]||0);
+ if(mc)$('sab-c').textContent=`${c} de ${mc}`;if(mf)$('sab-f').textContent=`${f} de ${mf}`;
+ const falta=lleno?`Máximo ${C.maximo_unidades} unidades por pedido`:mc&&!c?'Elige al menos un sabor':f<mf?`Te falta${mf-f>1?'n':''} ${mf-f} ${mf-f>1?'frutales':'frutal'}`:'';
+ $('agregar').disabled=!!falta;$('agregar').textContent=falta||`Agregar al pedido${p.precio?` · ${pesos(p.precio)}`:''}`};
+const elegir=p=>{eligiendo=p;cuenta={};$('sab-tit').textContent=p.nombre;
+ const no=s=>s.disponible?'':' data-no="1"',ag=s=>s.disponible?'':' (agotado)';
+ $('sab-ops').innerHTML=(p.max_sabores?`<fieldset><legend>Elige hasta ${p.max_sabores} sabores: <span id="sab-c" role="status"></span></legend><div class="ops">${sabores.filter(s=>!s.frutal).map(s=>`<label class="op"><input type="checkbox" value="${esc(s.nombre)}"${no(s)}>${esc(s.nombre+ag(s))}</label>`).join('')}</div></fieldset>`:'')
+ +(p.frutales?`<fieldset><legend>Elige ${p.frutales} frutales, puedes repetir: <span id="sab-f" role="status"></span></legend>${sabores.filter(s=>s.frutal).map(s=>{const n=esc(s.nombre);return `<div class="fr"><span>${esc(s.nombre.replace(/^Frutal /,'')+ag(s))}</span><div class="cant"><button type="button" data-f="${n}" data-p="-1" aria-label="Quitar ${n}">−</button><span data-n="${n}">0</span><button type="button" data-f="${n}" data-p="1"${no(s)} aria-label="Sumar ${n}">+</button></div></div>`}).join('')}</fieldset>`:'');
+ pintarSabores();$('sabores').showModal();$('sabores').scrollTop=0};
+$('sab-ops').addEventListener('change',e=>{cuenta[e.target.value]=e.target.checked?1:0;pintarSabores()});
+$('sab-ops').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;cuenta[b.dataset.f]=(cuenta[b.dataset.f]||0)+Number(b.dataset.p);pintarSabores()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-elegir]');if(b)elegir(todos.get(b.dataset.elegir))});
+$('agregar').onclick=()=>{const k=eligiendo.id+'|'+sabores.flatMap(s=>Array(cuenta[s.nombre]||0).fill(s.nombre)).join(',');carro[k]=(carro[k]||0)+1;$('sabores').close();pintar();
+ document.querySelector(`[data-elegir="${CSS.escape(eligiendo.id)}"]`)?.focus({preventScroll:true})};
+$('volver').onclick=()=>$('sabores').close();
 $('ver').onclick=()=>{enlace();$('pedido').showModal()};$('cerrar').onclick=()=>$('pedido').close();
 for(const i of['donde','hora','nombre','notas'])$(i).addEventListener('input',e=>{e.target.dataset.elegido=e.target.value;enlace()});
 $('enviar').addEventListener('click',e=>{enlace();if(!$('nombre').value.trim()){e.preventDefault();$('nombre').reportValidity()}});
