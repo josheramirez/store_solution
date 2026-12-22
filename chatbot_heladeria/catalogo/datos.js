@@ -12,10 +12,10 @@ window.CATALOGO = {
   whatsapp: "15556516515", // PRUEBA: antes de publicar, volver a "56964117545". Es el número que atiende el chatbot, con 56 y sin + ni espacios
   // A quién deriva el chatbot. No puede ser el mismo WhatsApp, porque ahí responde el bot.
   contacto_humano: "Instagram @lareina.copiapo",
-  minutos_preparacion: 15, // POR CONFIRMAR
+  minutos_preparacion: 15,
   maximo_unidades: 20, // por pedido
   // Reemplaza el horario de ese día en todos los locales: null = cerrado, o ["13:00", "17:00"].
-  fechas_especiales: { "2026-12-25": null, "2027-01-01": null }, // POR CONFIRMAR
+  fechas_especiales: { "2026-12-25": null, "2027-01-01": null }, // Confirmado: ambos locales cierran
   // Solo respuestas confirmadas por el local: medios de pago, envíos, tortas por encargo...
   preguntas_frecuentes: [
     { pregunta: "¿Están en PedidosYa?", respuesta: "Sí." },
@@ -27,7 +27,7 @@ window.CATALOGO = {
     { id: "atacama", nombre: "Atacama 411, local 3", dias: [1, 2, 3, 4, 5], textoDias: "Lunes a viernes", abre: "11:00", cierra: "18:00" },
   ],
   // Sabores que el cliente elige en los productos con max_sabores. Lo agotado se marca en el panel.
-  // Lista armada con los productos del catálogo: POR CONFIRMAR cuáles se venden realmente en pote.
+  // Lista armada con los productos del catálogo: todos se venden en pote (confirmado).
   sabores: [
     // De los helados de la casa
     { nombre: "Pan de Pascua", disponible: true },
@@ -52,13 +52,14 @@ window.CATALOGO = {
     // De las paletas y la chirimoya
     { nombre: "Menta Chips", disponible: true },
     { nombre: "Chirimoya Enamorada", disponible: true },
-    // De las bolsitas frutales. Maracuyá no está porque es premium y cuesta más: POR CONFIRMAR si entra en las promos.
+    // De las bolsitas frutales. Maracuyá también entra en las promos, sin recargo.
     { nombre: "Frutal Piña", frutal: true, disponible: true },
     { nombre: "Frutal Melón", frutal: true, disponible: true },
     { nombre: "Frutal Flipy", frutal: true, disponible: true },
     { nombre: "Frutal Mango", frutal: true, disponible: true },
     { nombre: "Frutal Frambuesa", frutal: true, disponible: true },
     { nombre: "Frutal Frutilla", frutal: true, disponible: true },
+    { nombre: "Frutal Maracuyá", frutal: true, disponible: true },
   ],
   // Precios de PedidosYa (21-12-2026) en potes, bolsitas y pan de pascua 1 kilo. El resto se estimó a partir de esos y quedó aprobado.
   // Potes, bolsitas y pan de pascua 1 kilo se venden en ambos locales (local: null).
