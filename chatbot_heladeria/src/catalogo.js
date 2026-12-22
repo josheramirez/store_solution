@@ -36,10 +36,10 @@ export function leerPedidoWeb(texto, negocio) {
   const items = [];
   const d = {};
   for (const l of lineas) {
-    const item = l.match(/^• (\d{1,3}) x (.+?)(?: \(\$[\d.]+\))?$/);
+    const item = l.match(/^• (\d{1,3}) x (.+?)(?: \[([^\]]+)\])?(?: \(\$[\d.]+\))?$/);
     const campo = l.match(/^(Total|Retiro en|Hora|Nombre|Comentarios):? (.+)$/);
     if (item) {
-      items.push({ producto: item[2], cantidad: Number(item[1]), sabores: [] });
+      items.push({ producto: item[2], cantidad: Number(item[1]), sabores: item[3]?.split(", ") ?? [] });
     } else if (campo && !(campo[1] in d)) {
       d[campo[1]] = campo[2];
     } else if (l !== "¿Me confirman precio y disponibilidad?") {

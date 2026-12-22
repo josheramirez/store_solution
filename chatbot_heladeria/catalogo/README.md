@@ -4,6 +4,8 @@ La sirve el sistema de ventas (ver `../README.md`). También funciona sola: abre
 hosting, pero así no recibe los precios ni los agotados que se cambian en el panel.
 
 - **Precios, productos y horarios:** están en `datos.js`, que también usa el chatbot.
+- **Sabores:** la lista `sabores` de `datos.js` se ofrece en los productos con `max_sabores`; los marcados `frutal`, en
+  las promos con `frutales`. Se marcan agotados en el panel, aparte del producto del mismo sabor.
 - **Fotos:** van en `fotos/`, de 800 × 600 px. Las actuales son recortes de publicaciones del Instagram de
   la tienda: pide su autorización antes de publicar.
 - **Pedidos:** la página arma el mensaje (`mensaje.js`) y abre WhatsApp. El chatbot lo lee y lo registra.

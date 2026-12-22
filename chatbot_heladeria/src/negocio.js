@@ -20,14 +20,17 @@ export function cargarNegocio(ruta = new URL("../catalogo/datos.js", import.meta
   exigir(/^\d{8,15}$/.test(n.whatsapp), "whatsapp debe llevar solo números, con código de país");
   for (const p of n.productos) {
     p.max_sabores ??= 0;
+    p.frutales ??= 0;
     exigir(p.nombre && precioValido(p.precio), `precio inválido en "${p.nombre}" (null si falta confirmarlo)`);
     exigir(Number.isInteger(p.max_sabores) && p.max_sabores >= 0, `max_sabores inválido en "${p.nombre}"`);
+    exigir(Number.isInteger(p.frutales) && p.frutales >= 0, `frutales inválido en "${p.nombre}"`);
     exigir(p.local === null || n.locales.some((l) => l.id === p.local), `local desconocido en "${p.nombre}"`);
   }
   for (const lista of [n.productos, n.sabores, n.locales]) {
     exigir(new Set(lista.map((x) => x.nombre)).size === lista.length, "hay nombres repetidos");
   }
   exigir([...n.productos, ...n.sabores].every((x) => typeof x.disponible === "boolean"), '"disponible" debe ser true o false');
+  exigir(n.sabores.every((s) => !/[,[\]]/.test(s.nombre)), "los sabores no pueden llevar comas ni corchetes");
   const rango = (a, b) => HORA.test(a) && HORA.test(b) && a < b;
   for (const l of n.locales) {
     exigir(rango(l.abre, l.cierra) && l.dias.every((d) => d in DIAS), `horario inválido en ${l.nombre}`);

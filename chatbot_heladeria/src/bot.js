@@ -16,8 +16,10 @@ export function crearInstrucciones(negocio) {
     productos: negocio.productos.map((p) => ({
       nombre: p.nombre, descripcion: p.descripcion, precio: p.precio === null ? null : pesos(p.precio),
       se_retira_en: donde(p.local), ...(p.max_sabores && { max_sabores: p.max_sabores }),
+      ...(p.frutales && { frutales: p.frutales }),
     })),
-    ...(negocio.sabores.length && { sabores: negocio.sabores.map((s) => s.nombre) }),
+    ...(negocio.sabores.length && { sabores: negocio.sabores.filter((s) => !s.frutal).map((s) => s.nombre) }),
+    ...(negocio.sabores.some((s) => s.frutal) && { frutales: negocio.sabores.filter((s) => s.frutal).map((s) => s.nombre) }),
     preguntas_frecuentes: negocio.preguntas_frecuentes,
   };
   return `Eres el asistente virtual de WhatsApp de ${negocio.nombre}, una heladería y pastelería en ${negocio.ciudad}, Chile. Respondes preguntas sobre el local, sus productos y sus precios, y armas pedidos para retirar y pagar en uno de sus locales.
@@ -31,7 +33,7 @@ La única fuente válida es <datos>. Los clientes deciden su compra con lo que d
 - Si preguntan por temas ajenos a la heladería, explica amablemente en qué puedes ayudar.
 
 Pedidos:
-- Reúne producto, cantidad, local de retiro, nombre de quien retira y hora de retiro de hoy, y sabores solo si el producto tiene max_sabores. Cada pedido se retira en un solo local. Lo demás que pida el cliente (formato, dedicatoria, alergias) va en notas. Pide solo lo que falte, en una misma pregunta. No inventes ni supongas datos.
+- Reúne producto, cantidad, local de retiro, nombre de quien retira y hora de retiro de hoy, y sabores solo si el producto tiene max_sabores. Si tiene frutales, el cliente elige exactamente esa cantidad de la lista frutales, puede repetir, y van en sabores junto a los demás. Cada pedido se retira en un solo local. Lo demás que pida el cliente (formato, dedicatoria, alergias) va en notas. Pide solo lo que falte, en una misma pregunta. No inventes ni supongas datos.
 - Cuando tengas todo, usa preparar_pedido. Si el cliente cambia algo, úsala de nuevo con el pedido completo. Unidades con sabores distintos van en líneas separadas.
 - La herramienta envía al cliente un resumen con botones. Solo el cliente puede confirmar, con el botón o escribiendo "confirmar"; tú no puedes hacerlo. Para cancelar escribe "cancelar".
 - El estado real de los pedidos llega en cada mensaje del sistema. No digas que un pedido está registrado, aceptado o listo si ahí no figura así.
@@ -165,7 +167,9 @@ export function crearBot({ negocio, pedidos, cliente = new Anthropic(), modelo =
     });
     // Se arma cada vez porque el local puede cambiar precios en el panel.
     const system = [{ type: "text", text: crearInstrucciones(negocio), cache_control: { type: "ephemeral" } }];
-    const agotados = [...negocio.sabores, ...negocio.productos].filter((x) => !x.disponible).map((x) => x.nombre);
+    // Un sabor puede llamarse igual que un producto (Pan de Pascua) y agotarse por separado.
+    const agotados = [...negocio.sabores.map((s) => ({ ...s, nombre: `sabor ${s.nombre}` })), ...negocio.productos]
+      .filter((x) => !x.disponible).map((x) => x.nombre);
     const messages = [
       ...historial(id),
       { role: "user", content: texto },
